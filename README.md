@@ -4,14 +4,14 @@ This project aims to allow booting other systems using Wake on LAN coming from a
 
 ![Architecture Diagram](diagram.svg)
 
-This repository contains my setup using an excellent embedded development framework - ESPhome and some other configuration details that I didn't want to be lost.
+This repository contains my setup using an excellent embedded development framework - ESPhome and some other configuration details that I didn't want to forget.
 
 ## Environment setup
 
 1. Check if Wake On Lan is supported. Enable it in the BIOS on target PC. You can test it with the provided C++ code in `wol.cpp` (tested on Linux) or other tools.
    - `g++ wol.cpp -o wol`
    - `wol 00:AA:BB:11:22:33`
-2. Set up an MQTT broker, the processing requirements are very small for this project.
+2. Set up a MQTT broker, the compute/bandwidth requirements are very small for this project.
 3. Test the TLS connectivity using provided Python code in `mqtt-test`.
    - `uv sync`
    - Fill missing values in `main.py`
@@ -36,11 +36,11 @@ This repository contains my setup using an excellent embedded development framew
      -----END CERTIFICATE-----
     ```
 
-    The `mqtt_certificate_authority` key should be updated when the broker certificate's root CA changes. This happens every few years, but you are probably in the middle of the cycle.
+    The `mqtt_certificate_authority` key should be updated when the root CA of the certificate chain changes. This happens once in a while, but you are probably in the middle of the cycle.
     
     You can optionally add multiple (future) root CA certificates to smooth the transition. Here's some more information from Let's Encrypt <https://letsencrypt.org/certificates/> 
 
-    Alternatively set `skip_cert_cn_check: true` in `wakeonlanmqtt.yaml` to skip skip host verification entirely (insecure).
+    Alternatively set `skip_cert_cn_check: true` in `wakeonlanmqtt.yaml` to skip host verification entirely (insecure).
 6. The main file is `wakeonlanmqtt.yaml` which is the base firmware for the ESP, written in [ESPhome](https://esphome.io/guides/getting_started_command_line.html). It can be compiled and uploaded using
    ```bash
    docker run --rm --privileged -v "${PWD}":/config --device=/dev/ttyUSB0 -it ghcr.io/esphome/esphome run wakeonlanmqtt.yaml

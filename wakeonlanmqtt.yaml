@@ -43,6 +43,9 @@ button:
   - platform: wake_on_lan
     name: "Start PVE2"
     target_mac_address: !secret pve2_mac
+  - platform: wake_on_lan
+    name: "Start PVE2 (via 2.5G PCIE NIC)"
+    target_mac_address: !secret nic_2_5G_pcie
 
 
 # https://esphome.io/cookbook/lambda_magic.html
@@ -127,9 +130,6 @@ mqtt:
               - script.execute:
                   id: wake_on_lan_cpp
                   mac_str: !secret pve2_mac
-              # - mqtt.publish:
-              #     topic: some/topic
-              #     payload: "Sent WOL!"
         - if:
             condition:
               lambda: 'return x == "{\"id\":\"boot-pve1\",\"type\":\"BUTTON\",\"state\":\"CLICK\"}";'
@@ -140,4 +140,14 @@ mqtt:
               - script.execute:
                   id: wake_on_lan_cpp
                   mac_str: !secret pve1_mac
+        - if:
+            condition:
+              lambda: 'return x == "{\"id\":\"boot-pcie-nic\",\"type\":\"BUTTON\",\"state\":\"CLICK\"}";'
+            then:
+              - logger.log:
+                  format: '{"id": "pcbooter", "type": "ESP", "state": "SENDING MAGICK PACKET"}'
+                  args: []
+              - script.execute:
+                  id: wake_on_lan_cpp
+                  mac_str: !secret nic_2_5G_pcie
         
