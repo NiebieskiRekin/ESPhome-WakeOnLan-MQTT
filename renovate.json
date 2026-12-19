@@ -1,0 +1,28 @@
+{
+    "timezone": "Europe/Warsaw",
+    "packageRules": [
+        {
+            "matchPackageNames": [
+                "ghcr.io/esphome/esphome"
+            ],
+            "schedule": [
+                "* 2-5 * * 1"
+            ]
+        }
+    ],
+    "customManagers": [
+        {
+            "customType": "regex",
+            "managerFilePatterns": [
+                "/README\\.md$/"
+            ],
+            "matchStrings": [
+                "ghcr\\.io/esphome/esphome:(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]+)"
+            ],
+            "depNameTemplate": "ghcr.io/esphome/esphome",
+            "datasourceTemplate": "docker",
+            "versioningTemplate": "docker",
+            "autoReplaceStringTemplate": "ghcr.io/esphome/esphome:{{{newValue}}}@{{{newDigest}}}"
+        }
+    ]
+}
