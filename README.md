@@ -9,7 +9,7 @@ This repository contains my setup using an excellent embedded development framew
 ## Environment setup
 
 1. Check if Wake On Lan is supported. Enable it in the BIOS on target PC. You can test it with the provided C++ code in `wol.cpp` (tested on Linux) or other tools.
-   - `g++ wol.cpp -o wol`
+   - `g++ -Wall wol.cpp -o wol`
    - `wol 00:AA:BB:11:22:33`
 2. Set up a MQTT broker, the compute/bandwidth requirements are very small for this project.
 3. Test the TLS connectivity using provided Python code in `mqtt-test`.

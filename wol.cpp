@@ -44,7 +44,7 @@ int wol(std::string mac_str) {
     }
 
     int sock = ::socket(AF_INET, SOCK_DGRAM, 0);
-    struct sockaddr_in destination, source;
+    struct sockaddr_in destination;
     int broadcast = 1 ;
     
     res = setsockopt(sock, SOL_SOCKET, SO_BROADCAST,&broadcast, sizeof broadcast);
@@ -67,7 +67,7 @@ int wol(std::string mac_str) {
     destination.sin_addr.s_addr = -1;
     destination.sin_port = htons(40000);
 
-    int n_bytes = ::sendto(sock, &toSend, sizeof(toSend), 0, reinterpret_cast<sockaddr*>(&destination), sizeof(destination));
+    ::sendto(sock, &toSend, sizeof(toSend), 0, reinterpret_cast<sockaddr*>(&destination), sizeof(destination));
     ESP_LOGD("lambda", "Sent WOL to %s\n", mac_str.c_str());
     ::close(sock);
     return 0;
