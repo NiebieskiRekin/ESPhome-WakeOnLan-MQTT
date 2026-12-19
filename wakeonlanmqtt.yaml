@@ -114,8 +114,7 @@ mqtt:
   broker: !secret mqtt_broker
   port: !secret mqtt_port
   username: !secret mqtt_username
-  certificate_authority: !secret mqtt_certificate_authority # TLS cert for MQTT broker
-  # skip_cert_cn_check: true
+  skip_cert_cn_check: true # You can use the builtin CA certificate bundle - maintained in ESPHome releases, but the verification of the CN field is not supported for wildcard certificates. Nonetheless the certificate is still checked. 
 
   # Optional debug message on connect to MQTT broker
   birth_message:
