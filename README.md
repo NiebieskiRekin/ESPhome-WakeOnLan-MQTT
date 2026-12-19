@@ -35,7 +35,7 @@ This repository contains my setup using an excellent embedded development framew
 
     The `mqtt_certificate_authority` key should be updated when the root CA of the certificate chain changes. This happens once in a while, but you are probably in the middle of the cycle.
     
-    You can optionally add multiple (future) root CA certificates to smooth the transition. Here's some more information from Let's Encrypt <https://letsencrypt.org/certificates/> . Alternatively just add the whole bundle <https://curl.se/docs/caextract.html>.
+    You can optionally add multiple (future) root CA certificates to smooth the transition. Here's some more information from Let's Encrypt <https://letsencrypt.org/certificates/>. Adding the whole bundle <https://curl.se/docs/caextract.html> might not be possible due to memory constraints.
 
     Alternatively set `skip_cert_cn_check: true` in `wakeonlanmqtt.yaml` to skip host verification entirely (insecure).
 6. The main file is `wakeonlanmqtt.yaml` which is the base firmware for the ESP, written in [ESPhome](https://esphome.io/guides/getting_started_command_line.html). It can be compiled and uploaded using
