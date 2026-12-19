@@ -52,7 +52,7 @@ This repository contains my setup using an excellent embedded development framew
 - [ESPhome docs](https://esphome.io/components/mqtt.html)
 - MQTT:
   - Self-hosted - [Mosquitto](https://hub.docker.com/_/eclipse-mosquitto)
-  - Managed Cloud offerring with totally sufficient free tier [HiveMQ](https://www.hivemq.com/products/mqtt-cloud-broker/)
+  - Managed Cloud offerring with totally sufficient free tier [flespi](https://flespi.com/mqtt-broker)
 - ESP32 board I chose (avoid if possible, but it does work)
   - <https://pl.aliexpress.com/item/1005007446928015.html>
   - <https://sigmdel.ca/michel/ha/esp8266/super_mini_esp32c3_en.html>
