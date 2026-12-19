@@ -10,24 +10,38 @@
 #include <arpa/inet.h>
 #include <string.h>
 #include <sys/types.h>
+#include <inttypes.h>
 
 #define ESP_LOGD(type,msg,args...) printf(msg,args)
 const uint8_t MAC_ADDR_STR_LEN = 6*2+5;
+
+const char* mac_pattern = "%" SCNx32 ":%" SCNx32 ":%" SCNx32 ":%" SCNx32 ":%" SCNx32 ":%" SCNx32;
 
 // Sample input "00:AA:BB:11:22:33"
 int wol(std::string mac_str) {
     uint32_t mac_in[6];
 
-    int res;
-    res = sscanf(mac_str.c_str(), "%x:%x:%x:%x:%x:%x", &mac_in[0],&mac_in[1],&mac_in[2],&mac_in[3],&mac_in[4],&mac_in[5]);
-    if (res < 6){
-        ESP_LOGD("lambda","ERROR SSCANF - INVALID MAC FORMAT %s",mac_str.c_str());
+    int res = sscanf(
+        mac_str.c_str(),
+        mac_pattern,
+        &mac_in[0], &mac_in[1], &mac_in[2],
+        &mac_in[3], &mac_in[4], &mac_in[5]
+    );
+
+    if (res != 6) {
+        ESP_LOGD("lambda", "ERROR SSCANF - INVALID MAC FORMAT %s", mac_str.c_str());
         return -1;
     }
+
     uint8_t mac[6];
     int i;
-    for (i=0; i<6; i++)
+    for (i = 0; i < 6; i++) {
+        if (mac_in[i] > 0xFF) {
+            ESP_LOGD("lambda", "ERROR - INVALID MAC BYTE: %" SCNx32, mac_in[i]);
+            return -1;
+        }
         mac[i] = static_cast<uint8_t>(mac_in[i]);
+    }
 
     int sock = ::socket(AF_INET, SOCK_DGRAM, 0);
     struct sockaddr_in destination, source;
@@ -69,12 +83,12 @@ int main (int argc, char** argv){
         exit(EXIT_FAILURE);
     }
     uint32_t mac_in[MAC_ADDR_STR_LEN];
-    int res = sscanf(argv[1],"%x:%x:%x:%x:%x:%x",&mac_in[0],&mac_in[1],&mac_in[2],&mac_in[3],&mac_in[4],&mac_in[5]);
+    int res = sscanf(argv[1],mac_pattern,&mac_in[0],&mac_in[1],&mac_in[2],&mac_in[3],&mac_in[4],&mac_in[5]);
     if (res!=6) {
         printf("Invalid input format\n");
         exit(EXIT_FAILURE);
     };
     char buf[17];
-    sprintf(buf,"%x:%x:%x:%x:%x:%x",mac_in[0],mac_in[1],mac_in[2],mac_in[3],mac_in[4],mac_in[5]);
+    sprintf(buf,mac_pattern,mac_in[0],mac_in[1],mac_in[2],mac_in[3],mac_in[4],mac_in[5]);
     wol(buf);
 }
