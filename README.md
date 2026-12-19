@@ -12,10 +12,7 @@ This repository contains my setup using an excellent embedded development framew
    - `g++ -Wall wol.cpp -o wol`
    - `wol 00:AA:BB:11:22:33`
 2. Set up a MQTT broker, the compute/bandwidth requirements are very small for this project.
-3. Test the TLS connectivity using provided Python code in `mqtt-test`.
-   - `uv sync`
-   - Fill missing values in `main.py`
-   - `uv run python main.py`
+3. Test MQTT TLS connectivity to the broker using some client.
 4. Create a new file `secrets.yaml` and fill it with correct values for your setup using the provided template `secrets.example.yaml`
 5. Download the TLS certificate chain of your MQTT broker and copy the root CA certificate in PEM format to paste into the `mqtt_certificate_authority` key in `secrets.yaml`. Ready to use command:
     ```bash
@@ -38,7 +35,7 @@ This repository contains my setup using an excellent embedded development framew
 
     The `mqtt_certificate_authority` key should be updated when the root CA of the certificate chain changes. This happens once in a while, but you are probably in the middle of the cycle.
     
-    You can optionally add multiple (future) root CA certificates to smooth the transition. Here's some more information from Let's Encrypt <https://letsencrypt.org/certificates/> 
+    You can optionally add multiple (future) root CA certificates to smooth the transition. Here's some more information from Let's Encrypt <https://letsencrypt.org/certificates/> . Alternatively just add the whole bundle <https://curl.se/docs/caextract.html>.
 
     Alternatively set `skip_cert_cn_check: true` in `wakeonlanmqtt.yaml` to skip host verification entirely (insecure).
 6. The main file is `wakeonlanmqtt.yaml` which is the base firmware for the ESP, written in [ESPhome](https://esphome.io/guides/getting_started_command_line.html). It can be compiled and uploaded using
