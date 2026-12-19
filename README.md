@@ -32,12 +32,13 @@ This repository contains my setup using an excellent embedded development framew
      ...
      -----END CERTIFICATE-----
     ```
+    You should skip this step if your MQTT server doesn't use a wildcard certificate (*.example.com).
 
     The `mqtt_certificate_authority` key should be updated when the root CA of the certificate chain changes. This happens once in a while, but you are probably in the middle of the cycle.
     
-    You can optionally add multiple (future) root CA certificates to smooth the transition. Here's some more information from Let's Encrypt <https://letsencrypt.org/certificates/>. Adding the whole bundle <https://curl.se/docs/caextract.html> might not be possible due to memory constraints.
+    You can optionally add multiple (future) root CA certificates to smooth the transition. Here's some more information from Let's Encrypt <https://letsencrypt.org/certificates/>.
 
-    Alternatively set `skip_cert_cn_check: true` in `wakeonlanmqtt.yaml` to skip host verification entirely (insecure).
+    Alternatively set `skip_cert_cn_check: true` in `wakeonlanmqtt.yaml` to skip CN field verification, but preserve certificate chain validation using ESPHome builtin certificate bundle (MbedTLS limitation with wildcard certificates, partially insecure, but requires less maintenance).
 6. The main file is `wakeonlanmqtt.yaml` which is the base firmware for the ESP, written in [ESPhome](https://esphome.io/guides/getting_started_command_line.html). It can be compiled and uploaded using
    ```bash
    docker run --rm --privileged -v "${PWD}":/config --device=/dev/ttyUSB0 -it ghcr.io/esphome/esphome:2026.12.1@sha256:9eaa10a0d3995ed5b2d5e019118e2ad6628d3c4e433c827092a3133ccfc8c2ea run wakeonlanmqtt.yaml
