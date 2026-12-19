@@ -43,7 +43,7 @@ This repository contains my setup using an excellent embedded development framew
     Alternatively set `skip_cert_cn_check: true` in `wakeonlanmqtt.yaml` to skip host verification entirely (insecure).
 6. The main file is `wakeonlanmqtt.yaml` which is the base firmware for the ESP, written in [ESPhome](https://esphome.io/guides/getting_started_command_line.html). It can be compiled and uploaded using
    ```bash
-   docker run --rm --privileged -v "${PWD}":/config --device=/dev/ttyUSB0 -it ghcr.io/esphome/esphome run wakeonlanmqtt.yaml
+   docker run --rm --privileged -v "${PWD}":/config --device=/dev/ttyUSB0 -it ghcr.io/esphome/esphome:2026.7.4@sha256:e636269c6390c2124916510d45f55febb1d9ce41365f8445c9083ee41e43c92b run wakeonlanmqtt.yaml
    ```
 7. Download [DroidPad](https://github.com/umer0586/DroidPad) and import the template (also add connection details) or use any other MQTT client software to send boot messages from your device. It's recommended to set QOS=2 (deliver exactly once) if your broker supports it.
 
